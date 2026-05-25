@@ -10,7 +10,6 @@ import {
   type Connection,
   type Edge,
   type Node,
-  type NodeDragHandler,
 } from '@xyflow/react';
 import { useStore } from './store';
 import HomelabNode from './components/HomelabNode';
@@ -54,8 +53,8 @@ export default function App() {
   }, [setSelectedNode]);
 
   // Snap-to-alignment: kør efter drag er sluppet
-  const onNodeDragStop: NodeDragHandler = useCallback(
-    (_, node) => {
+  const onNodeDragStop = useCallback(
+    (_: React.MouseEvent, node: Node) => {
       if (!snapEnabled) return;
 
       const others = nodes.filter((n) => n.id !== node.id);
@@ -147,11 +146,11 @@ export default function App() {
         >
           <div style={{ fontSize: 56, marginBottom: 16, opacity: 0.2 }}>🌐</div>
           <div style={{ fontSize: 20, fontWeight: 700, color: '#475569', marginBottom: 8, letterSpacing: '-0.02em' }}>
-            Dit homelab er tomt
+            Your homelab is empty
           </div>
           <div style={{ fontSize: 14, color: '#94a3b8', lineHeight: 1.6 }}>
-            Tilføj enheder fra panelet til venstre.<br />
-            Træk mellem punkterne for at forbinde enheder.
+            Add devices from the panel on the left.<br />
+            Drag between handles to connect devices.
           </div>
         </div>
       )}

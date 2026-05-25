@@ -122,7 +122,7 @@ export const useStore = create<CanvasState>()(
             set({ nodes: data.nodes, edges: data.edges, selectedNodeId: null });
           }
         } catch {
-          alert('Ugyldigt JSON-format');
+          alert('Invalid JSON format');
         }
       },
 

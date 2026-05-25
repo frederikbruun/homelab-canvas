@@ -1,23 +1,23 @@
 # Homelab Canvas
 
-Et poleret, browserbaseret kortlægningsværktøj til dit homelab. Placer servere, switches, routere og IoT-enheder på et uendeligt canvas, forbind dem med linjer, og dokumentér IP-adresser, adgangskoder og noter direkte på hver enhed.
+A polished, browser-based network mapping tool for your homelab. Place servers, switches, routers and IoT devices on an infinite canvas, connect them with lines, and document IP addresses, credentials and notes directly on each device.
 
 ---
 
 ## Features
 
 ### Canvas
-- **Uendelig canvas** — træk rundt og zoom med musehjulet eller pinch-to-zoom
-- **Minimap** — overblik i hjørnet, klikbar og panbar
-- **Snap-justering** — slå til for at noder automatisk snapper på linje med hinanden
+- **Infinite canvas** — pan freely and zoom with the scroll wheel or pinch-to-zoom
+- **Minimap** — always-visible overview in the corner, pannable and zoomable
+- **Snap alignment** — toggle to make nodes automatically snap into alignment with each other
 
-### Enheder
-Tilføj enheder fra panelet til venstre:
+### Device types
+Add devices from the left panel:
 
-| Enhed | Porte |
-|-------|-------|
+| Device | Ports |
+|--------|-------|
 | Server | — |
-| Switch | 24 (konfigurerbart) |
+| Switch | 24 (configurable) |
 | Router | 4 |
 | Firewall | 4 |
 | Device | — |
@@ -25,73 +25,73 @@ Tilføj enheder fra panelet til venstre:
 | NAS/Storage | — |
 | Virtual Machine | — |
 
-Switches viser porte som en klikkelig oversigt direkte på noden.
+Switches show an expandable port grid directly on the node.
 
-### Dokumentation per enhed
-Klik på en node for at åbne redigeringspanelet:
+### Per-device documentation
+Click any node to open the edit panel:
 
-- Kaldenavn, IP-adresse, hostname, MAC-adresse
-- URL til webgrænseflade (f.eks. `http://192.168.1.1:8080`)
+- Nickname, IP address, hostname, MAC address
+- Web interface URL (e.g. `http://192.168.1.1:8080`)
 - VLAN, OS / firmware
-- Brugernavn og adgangskode (skjult som standard)
-- Tags til kategorisering
-- Fritekst-noter
+- Username and password (hidden by default, toggle to reveal)
+- Tags for categorisation
+- Free-text notes
 
-### Forbindelser
-Træk fra et af de fire forbindelsespunkter (top, bund, venstre, højre) på en node til en anden for at tegne en forbindelseslinje. Forbindelser kan slettes ved at vælge dem og trykke Delete.
+### Connections
+Drag from one of the four connection handles (top, bottom, left, right) on a node to another to draw a connection line. Select a connection and press Delete to remove it.
 
-### Eksport / Import
-- **Eksportér JSON** — gemmer hele canvas-layout og al enhedsdata som en `.json`-fil
-- **Importér JSON** — genindlæs et gemt layout
-- Layout gemmes automatisk i browseren (localStorage)
+### Export / Import
+- **Export JSON** — saves the full canvas layout and all device data as a `.json` file
+- **Import JSON** — restore a previously saved layout
+- Layout is automatically saved in the browser (localStorage)
 
-### Tastaturnavigation
-| Tast | Handling |
-|------|----------|
-| Delete / Backspace | Slet valgt enhed |
-| Scroll | Zoom ind/ud |
-| Træk på tom baggrund | Panorér canvas |
+### Keyboard shortcuts
+| Key | Action |
+|-----|--------|
+| Delete / Backspace | Delete selected device |
+| Scroll | Zoom in/out |
+| Drag on empty canvas | Pan |
 
 ---
 
-## Kom i gang
+## Getting started
 
 ```bash
-# Installer afhængigheder
+# Install dependencies
 npm install
 
-# Start udviklingsserveren
+# Start the development server
 npm run dev
 
-# Byg til produktion
+# Build for production
 npm run build
 ```
 
-Åbn [http://localhost:5173](http://localhost:5173) i browseren.
+Open [http://localhost:5173](http://localhost:5173) in your browser.
 
 ---
 
 ## Stack
 
 - [React](https://react.dev) + [TypeScript](https://www.typescriptlang.org)
-- [Vite](https://vite.dev) — byggeværktøj
-- [React Flow (@xyflow/react)](https://reactflow.dev) — canvas-motor
+- [Vite](https://vite.dev) — build tool
+- [React Flow (@xyflow/react)](https://reactflow.dev) — canvas engine
 - [Zustand](https://zustand-demo.pmnd.rs) — state management
-- [Lucide React](https://lucide.dev) — ikoner
+- [Lucide React](https://lucide.dev) — icons
 - [Tailwind CSS](https://tailwindcss.com) — utility CSS
 
 ---
 
-## Projektstruktur
+## Project structure
 
 ```
 src/
 ├── components/
-│   ├── HomelabNode.tsx   # Node-komponent (kort på canvas)
-│   ├── NodePanel.tsx     # Redigeringspanel (højre side)
-│   └── Toolbar.tsx       # Venstre panel med enheder og handlinger
-├── store.ts              # Zustand-state (nodes, edges, snap m.m.)
-├── types.ts              # TypeScript-typer og node-konfiguration
-├── App.tsx               # Hoved-app og canvas-opsætning
-└── index.css             # Global styling og glass-effekter
+│   ├── HomelabNode.tsx   # Node component (card on canvas)
+│   ├── NodePanel.tsx     # Edit panel (right side)
+│   └── Toolbar.tsx       # Left panel with devices and actions
+├── store.ts              # Zustand state (nodes, edges, snap etc.)
+├── types.ts              # TypeScript types and node configuration
+├── App.tsx               # Main app and canvas setup
+└── index.css             # Global styles and glass effects
 ```

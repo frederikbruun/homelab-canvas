@@ -141,7 +141,7 @@ function HomelabNode({ data, selected }: NodeProps<HomelabNodeType>) {
                 }}
                 onClick={(e) => { e.stopPropagation(); setShowPorts(!showPorts); }}
               >
-                <span style={{ textTransform: 'uppercase', letterSpacing: '0.04em' }}>{data.portCount} porte</span>
+                <span style={{ textTransform: 'uppercase', letterSpacing: '0.04em' }}>{data.portCount} ports</span>
                 {showPorts ? <ChevronUp size={11} /> : <ChevronDown size={11} />}
               </button>
               {showPorts && (
@@ -150,7 +150,7 @@ function HomelabNode({ data, selected }: NodeProps<HomelabNodeType>) {
                     <div
                       key={port}
                       className={`port-item ${data.connectedPorts.includes(port) ? 'connected' : ''}`}
-                      title={`Port ${port}${data.connectedPorts.includes(port) ? ' (forbundet)' : ''}`}
+                      title={`Port ${port}${data.connectedPorts.includes(port) ? ' (connected)' : ''}`}
                     >
                       {port}
                     </div>

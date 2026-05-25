@@ -49,7 +49,7 @@ export default function Toolbar() {
   };
 
   const handleClear = () => {
-    if (confirm('Ryd hele canvas? Dette kan ikke fortrydes.')) clearCanvas();
+    if (confirm('Clear the entire canvas? This cannot be undone.')) clearCanvas();
   };
 
   return (
@@ -86,10 +86,10 @@ export default function Toolbar() {
         </span>
       </div>
 
-      {/* Tilføj noder */}
+      {/* Add devices */}
       <div>
         <div style={{ fontSize: 10, fontWeight: 600, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 6 }}>
-          Tilføj enhed
+          Add device
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 4 }}>
           {ADD_NODES.map(({ type, icon }) => {
@@ -132,7 +132,7 @@ export default function Toolbar() {
         </div>
       </div>
 
-      {/* Snap-to-alignment toggle */}
+      {/* Snap alignment toggle */}
       <div style={{ borderTop: '1px solid rgba(0,0,0,0.07)', paddingTop: 10 }}>
         <button
           onClick={() => setSnapEnabled(!snapEnabled)}
@@ -154,9 +154,8 @@ export default function Toolbar() {
         >
           <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
             <Magnet size={13} />
-            Snap-justering
+            Snap alignment
           </span>
-          {/* Toggle pill */}
           <span
             style={{
               width: 28,
@@ -186,19 +185,19 @@ export default function Toolbar() {
         </button>
       </div>
 
-      {/* Handlinger */}
+      {/* Actions */}
       <div style={{ borderTop: '1px solid rgba(0,0,0,0.07)', paddingTop: 10, display: 'flex', flexDirection: 'column', gap: 4 }}>
         <button className="btn-secondary" style={{ width: '100%', justifyContent: 'flex-start' }} onClick={handleExport}>
           <Download size={13} />
-          Eksportér JSON
+          Export JSON
         </button>
         <button className="btn-secondary" style={{ width: '100%', justifyContent: 'flex-start' }} onClick={() => importRef.current?.click()}>
           <Upload size={13} />
-          Importér JSON
+          Import JSON
         </button>
         <button className="btn-danger" style={{ width: '100%', justifyContent: 'flex-start' }} onClick={handleClear}>
           <Trash2 size={13} />
-          Ryd canvas
+          Clear canvas
         </button>
         <input ref={importRef} type="file" accept=".json" style={{ display: 'none' }} onChange={handleImport} />
       </div>

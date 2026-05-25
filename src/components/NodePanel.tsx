@@ -57,7 +57,7 @@ export default function NodePanel() {
       >
         <div>
           <div style={{ fontSize: 12, color: '#94a3b8', fontWeight: 500, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-            Redigér enhed
+            Edit device
           </div>
           <div style={{ fontSize: 15, fontWeight: 600, color: '#1a2332', marginTop: 2 }}>
             {data.nickname || data.label}
@@ -70,16 +70,16 @@ export default function NodePanel() {
 
       {/* Scrollable content */}
       <div style={{ flex: 1, overflow: 'auto', padding: '14px 16px' }} className="scrollbar-thin">
-        <Section label="Identitet">
-          <Field label="Kaldenavn">
+        <Section label="Identity">
+          <Field label="Nickname">
             <input
               className="field-input"
               value={data.nickname}
               onChange={(e) => update('nickname', e.target.value)}
-              placeholder="f.eks. Homelab Server"
+              placeholder="e.g. Main Server"
             />
           </Field>
-          <Field label="IP-adresse">
+          <Field label="IP address">
             <input
               className="field-input"
               value={data.ip}
@@ -95,7 +95,7 @@ export default function NodePanel() {
               placeholder="server.local"
             />
           </Field>
-          <Field label="MAC-adresse">
+          <Field label="MAC address">
             <input
               className="field-input"
               value={data.mac || ''}
@@ -103,7 +103,7 @@ export default function NodePanel() {
               placeholder="aa:bb:cc:dd:ee:ff"
             />
           </Field>
-          <Field label="URL / Webgrænseflade">
+          <Field label="URL / Web interface">
             <input
               className="field-input"
               value={data.url || ''}
@@ -129,8 +129,8 @@ export default function NodePanel() {
           </Field>
         </Section>
 
-        <Section label="Adgang">
-          <Field label="Brugernavn">
+        <Section label="Access">
+          <Field label="Username">
             <input
               className="field-input"
               value={data.username}
@@ -139,7 +139,7 @@ export default function NodePanel() {
               autoComplete="off"
             />
           </Field>
-          <Field label="Adgangskode">
+          <Field label="Password">
             <div style={{ position: 'relative' }}>
               <input
                 className="field-input"
@@ -172,8 +172,8 @@ export default function NodePanel() {
         </Section>
 
         {data.portCount > 0 && (
-          <Section label="Porte">
-            <Field label="Antal porte">
+          <Section label="Ports">
+            <Field label="Port count">
               <input
                 className="field-input"
                 type="number"
@@ -219,7 +219,7 @@ export default function NodePanel() {
               className="field-input"
               value={tagInput}
               onChange={(e) => setTagInput(e.target.value)}
-              placeholder="Tilføj tag..."
+              placeholder="Add tag..."
               onKeyDown={(e) => { if (e.key === 'Enter') addTag(); }}
               style={{ flex: 1 }}
             />
@@ -229,12 +229,12 @@ export default function NodePanel() {
           </div>
         </Section>
 
-        <Section label="Noter">
+        <Section label="Notes">
           <textarea
             className="field-input"
             value={data.notes}
             onChange={(e) => update('notes', e.target.value)}
-            placeholder="Fri tekst — noter, konfiguration, links..."
+            placeholder="Free text — notes, config, links..."
             rows={5}
             style={{ resize: 'vertical', lineHeight: 1.5 }}
           />
@@ -255,7 +255,7 @@ export default function NodePanel() {
           onClick={() => deleteNode(node.id)}
         >
           <Trash2 size={13} />
-          Slet enhed
+          Delete device
         </button>
       </div>
     </div>
