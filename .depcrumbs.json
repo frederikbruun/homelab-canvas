@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "packageManager": "npm",
+      "command": "npm install",
+      "workingDirectory": "/Users/frederikbruun/CascadeProjects/HomelabOverview/homelab-canvas",
+      "timestamp": "2026-05-25T19:19:30.343Z",
+      "packages": []
+    },
+    {
+      "packageManager": "npm",
+      "command": "npm install @xyflow/react zustand lucide-react 2>&1 | tail -5",
+      "workingDirectory": "/Users/frederikbruun/CascadeProjects/HomelabOverview/homelab-canvas",
+      "timestamp": "2026-05-25T19:19:30.352Z",
+      "packages": [
+        {
+          "name": "@xyflow/react",
+          "requestedVersion": "unknown",
+          "resolvedVersion": "12.10.2",
+          "registryUrl": "https://registry.npmjs.org/@xyflow/react",
+          "license": "MIT",
+          "integrityHash": "sha512-CgIi6HwlcHXwlkTpr0fxLv/0sRVNZ8IdwKLzzeCscaYBwpvfcH1QFOCeaTCuEn1FQEs/B8CjnTSjhs8udgmBgQ==",
+          "isDirect": true,
+          "directDependencies": [
+            "classcat",
+            "zustand",
+            "@xyflow/system"
+          ]
+        },
+        {
+          "name": "zustand",
+          "requestedVersion": "unknown",
+          "resolvedVersion": "5.0.13",
+          "registryUrl": "https://registry.npmjs.org/zustand",
+          "license": "MIT",
+          "integrityHash": "sha512-efI2tVaVQPqtOh114loML/Z80Y4NP3yc+Ff0fYiZJPauNeWZeIp/bRFD7I9bfmCOYBh/PHxlglQ9+wvlwnPikQ==",
+          "isDirect": true,
+          "directDependencies": []
+        },
+        {
+          "name": "lucide-react",
+          "requestedVersion": "unknown",
+          "resolvedVersion": "1.16.0",
+          "registryUrl": "https://registry.npmjs.org/lucide-react",
+          "license": "ISC",
+          "integrityHash": "sha512-dYwyPzb4MEKpGUmNYk3WKWPnMrHs3FKM+q94kAnJrcDIqqn1hq2xY8scaS2ovsOCM5D51ey2gaRG3PBb1vgoYQ==",
+          "isDirect": true,
+          "directDependencies": []
+        },
+        {
+          "name": "2>&1",
+          "requestedVersion": "unknown",
+          "resolvedVersion": "unknown",
+          "registryUrl": "https://registry.npmjs.org/2>&1",
+          "license": "unknown",
+          "integrityHash": "unknown",
+          "isDirect": true,
+          "directDependencies": []
+        },
+        {
+          "name": "|",
+          "requestedVersion": "unknown",
+          "resolvedVersion": "unknown",
+          "registryUrl": "https://registry.npmjs.org/|",
+          "license": "unknown",
+          "integrityHash": "unknown",
+          "isDirect": true,
+          "directDependencies": []
+        },
+        {
+          "name": "tail",
+          "requestedVersion": "unknown",
+          "resolvedVersion": "unknown",
+          "registryUrl": "https://registry.npmjs.org/tail",
+          "license": "unknown",
+          "integrityHash": "unknown",
+          "isDirect": true,
+          "directDependencies": []
+        }
+      ]
+    },
+    {
+      "packageManager": "npm",
+      "command": "npm install -D tailwindcss @tailwindcss/vite 2>&1 | tail -5",
+      "workingDirectory": "/Users/frederikbruun/CascadeProjects/HomelabOverview/homelab-canvas",
+      "timestamp": "2026-05-25T19:19:51.370Z",
+      "packages": [
+        {
+          "name": "tailwindcss",
+          "requestedVersion": "unknown",
+          "resolvedVersion": "4.3.0",
+          "registryUrl": "https://registry.npmjs.org/tailwindcss",
+          "license": "MIT",
+          "integrityHash": "sha512-y6nxMGB1nMW9R6k96e5gdIFzcfL/gTJRNaqGes1YvkLnPVXzWgbqFF2yLC0T8G774n24cx3Pe8XrKoniCOAH+Q==",
+          "isDirect": true,
+          "directDependencies": []
+        },
+        {
+          "name": "@tailwindcss/vite",
+          "requestedVersion": "unknown",
+          "resolvedVersion": "4.3.0",
+          "registryUrl": "https://registry.npmjs.org/@tailwindcss/vite",
+          "license": "MIT",
+          "integrityHash": "sha512-t6J3OrB5Fc0ExuhohouH0fWUGMYL6PTLhW+E7zIk/pdbnJARZDCwjBznFnkh5ynRnIRSI4YjtTH0t6USjJISrw==",
+          "isDirect": true,
+          "directDependencies": [
+            "@tailwindcss/node",
+            "tailwindcss",
+            "@tailwindcss/oxide"
+          ]
+        },
+        {
+          "name": "2>&1",
+          "requestedVersion": "unknown",
+          "resolvedVersion": "unknown",
+          "registryUrl": "https://registry.npmjs.org/2>&1",
+          "license": "unknown",
+          "integrityHash": "unknown",
+          "isDirect": true,
+          "directDependencies": []
+        },
+        {
+          "name": "|",
+          "requestedVersion": "unknown",
+          "resolvedVersion": "unknown",
+          "registryUrl": "https://registry.npmjs.org/|",
+          "license": "unknown",
+          "integrityHash": "unknown",
+          "isDirect": true,
+          "directDependencies": []
+        },
+        {
+          "name": "tail",
+          "requestedVersion": "unknown",
+          "resolvedVersion": "unknown",
+          "registryUrl": "https://registry.npmjs.org/tail",
+          "license": "unknown",
+          "integrityHash": "unknown",
+          "isDirect": true,
+          "directDependencies": []
+        }
+      ]
+    }
+  ]
+}
