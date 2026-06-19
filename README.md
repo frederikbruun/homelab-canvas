@@ -42,13 +42,16 @@ Drag from one of the four connection handles (top, bottom, left, right) on a nod
 
 ### Export / Import
 - **Export JSON** — saves the full canvas layout and all device data as a `.json` file
-- **Import JSON** — restore a previously saved layout
+- **Import JSON** — restore a previously saved layout (asks for confirmation before replacing a non-empty canvas)
 - Layout is automatically saved in the browser (localStorage)
+
+> **Note on credentials:** usernames and passwords are stored unencrypted in the browser's `localStorage` and included verbatim in exported JSON files. Treat exports as sensitive and avoid using this on a shared machine for secrets you can't rotate.
 
 ### Keyboard shortcuts
 | Key | Action |
 |-----|--------|
 | Delete / Backspace | Delete selected device |
+| Escape | Deselect device / close edit panel |
 | Scroll | Zoom in/out |
 | Drag on empty canvas | Pan |
 

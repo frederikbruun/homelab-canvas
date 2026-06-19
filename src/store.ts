@@ -17,7 +17,7 @@ interface CanvasState {
   snapEnabled: boolean;
   onNodesChange: (changes: NodeChange[]) => void;
   onEdgesChange: (changes: EdgeChange[]) => void;
-  addNode: (type: NodeType, position: { x: number; y: number }) => void;
+  addNode: (type: NodeType, position?: { x: number; y: number }) => void;
   updateNodeData: (id: string, data: Partial<NodeData>) => void;
   updateNodePosition: (id: string, position: { x: number; y: number }) => void;
   deleteNode: (id: string) => void;
@@ -30,6 +30,25 @@ interface CanvasState {
 }
 
 let nodeCounter = 0;
+
+// Stagger new nodes in a diagonal cascade so they never spawn exactly on top
+// of one another. Pure (no Math.random) so it is safe to call during render.
+function nextSpawnPosition(): { x: number; y: number } {
+  const step = (nodeCounter - 1) % 12;
+  return { x: 160 + step * 28, y: 140 + step * 28 };
+}
+
+// Advance the counter past any numeric suffix already present in node ids so
+// that newly added nodes never reuse an id (which would break selection and
+// edge wiring) after a reload or import.
+function syncNodeCounter(nodes: Node<NodeData>[]) {
+  for (const node of nodes) {
+    const suffix = Number(node.id.split('-').pop());
+    if (Number.isFinite(suffix) && suffix > nodeCounter) {
+      nodeCounter = suffix;
+    }
+  }
+}
 
 function createNodeData(type: NodeType): NodeData {
   const config = NODE_TYPE_CONFIG[type];
@@ -73,7 +92,7 @@ export const useStore = create<CanvasState>()(
         const newNode: Node<NodeData> = {
           id,
           type: 'homelab',
-          position,
+          position: position ?? nextSpawnPosition(),
           data: {
             ...createNodeData(type),
             nickname: `${config.label} ${nodeCounter}`,
@@ -116,14 +135,22 @@ export const useStore = create<CanvasState>()(
       },
 
       importFromJson: (json) => {
+        let data: unknown;
         try {
-          const data = JSON.parse(json);
-          if (data.nodes && data.edges) {
-            set({ nodes: data.nodes, edges: data.edges, selectedNodeId: null });
-          }
+          data = JSON.parse(json);
         } catch {
-          alert('Invalid JSON format');
+          alert('Could not import: the file is not valid JSON.');
+          return;
         }
+        const parsed = data as { nodes?: unknown; edges?: unknown };
+        if (!Array.isArray(parsed.nodes) || !Array.isArray(parsed.edges)) {
+          alert('Could not import: the file is missing a valid "nodes" or "edges" list.');
+          return;
+        }
+        const nodes = parsed.nodes as Node<NodeData>[];
+        const edges = parsed.edges as Edge[];
+        set({ nodes, edges, selectedNodeId: null });
+        syncNodeCounter(nodes);
       },
 
       clearCanvas: () => set({ nodes: [], edges: [], selectedNodeId: null }),
@@ -133,6 +160,9 @@ export const useStore = create<CanvasState>()(
     {
       name: 'homelab-canvas',
       partialize: (state) => ({ nodes: state.nodes, edges: state.edges, snapEnabled: state.snapEnabled }),
+      onRehydrateStorage: () => (state) => {
+        if (state) syncNodeCounter(state.nodes);
+      },
     }
   )
 );

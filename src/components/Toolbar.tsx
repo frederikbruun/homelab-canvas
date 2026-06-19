@@ -22,7 +22,7 @@ export default function Toolbar() {
   const importRef = useRef<HTMLInputElement>(null);
 
   const handleAdd = (type: NodeType) => {
-    addNode(type, { x: 120 + Math.random() * 300, y: 120 + Math.random() * 200 });
+    addNode(type);
   };
 
   const handleExport = () => {
@@ -38,14 +38,18 @@ export default function Toolbar() {
 
   const handleImport = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file) return;
+    if (useStore.getState().nodes.length > 0 &&
+        !confirm('Importing will replace the current canvas. Continue?')) {
+      return;
+    }
     const reader = new FileReader();
     reader.onload = (ev) => {
       const text = ev.target?.result as string;
       importFromJson(text);
     };
     reader.readAsText(file);
-    e.target.value = '';
   };
 
   const handleClear = () => {

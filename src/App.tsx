@@ -30,6 +30,16 @@ export default function App() {
 
   const onConnect = useCallback(
     (connection: Connection) => {
+      // Ignore connections from a node back to itself.
+      if (connection.source === connection.target) return;
+      // Ignore a duplicate connection between the same two nodes.
+      const alreadyConnected = edges.some(
+        (e) =>
+          (e.source === connection.source && e.target === connection.target) ||
+          (e.source === connection.target && e.target === connection.source)
+      );
+      if (alreadyConnected) return;
+
       const edge: Edge = {
         ...connection,
         id: `e-${connection.source}-${connection.target}-${Date.now()}`,
@@ -38,7 +48,7 @@ export default function App() {
       } as Edge;
       storeAddEdge(edge);
     },
-    [storeAddEdge]
+    [storeAddEdge, edges]
   );
 
   const onNodeClick = useCallback(
@@ -77,18 +87,21 @@ export default function App() {
     [snapEnabled, nodes, updateNodePosition]
   );
 
-  // Keyboard: Delete/Backspace sletter valgt node
+  // Keyboard: Delete/Backspace deletes the selected node, Escape deselects it.
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement).tagName;
+      const typing = tag === 'INPUT' || tag === 'TEXTAREA';
       if ((e.key === 'Delete' || e.key === 'Backspace') && selectedNodeId) {
-        const tag = (e.target as HTMLElement).tagName;
-        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        if (typing) return;
         deleteNode(selectedNodeId);
+      } else if (e.key === 'Escape' && !typing) {
+        setSelectedNode(null);
       }
     };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
-  }, [selectedNodeId, deleteNode]);
+  }, [selectedNodeId, deleteNode, setSelectedNode]);
 
   return (
     <div style={{ width: '100%', height: '100vh', position: 'relative' }}>
@@ -112,7 +125,7 @@ export default function App() {
         connectionMode={ConnectionMode.Loose}
         connectionLineStyle={{ stroke: '#94a3b8', strokeWidth: 2 }}
         selectionOnDrag={false}
-        panOnDrag={[1, 2]}
+        panOnDrag={[0, 1, 2]}
       >
         <Background variant={BackgroundVariant.Dots} gap={24} size={1.5} color="#c7d2e0" />
         <Controls position="bottom-right" showInteractive={false} />

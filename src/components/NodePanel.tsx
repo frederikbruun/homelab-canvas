@@ -63,7 +63,7 @@ export default function NodePanel() {
             {data.nickname || data.label}
           </div>
         </div>
-        <button className="btn-icon" onClick={() => setSelectedNode(null)}>
+        <button className="btn-icon" onClick={() => setSelectedNode(null)} aria-label="Close panel" title="Close">
           <X size={15} />
         </button>
       </div>
@@ -164,6 +164,8 @@ export default function NodePanel() {
                   display: 'flex',
                 }}
                 onClick={() => setShowPassword(!showPassword)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                title={showPassword ? 'Hide password' : 'Show password'}
               >
                 {showPassword ? <EyeOff size={14} /> : <Eye size={14} />}
               </button>
@@ -180,7 +182,10 @@ export default function NodePanel() {
                 min={1}
                 max={96}
                 value={data.portCount}
-                onChange={(e) => update('portCount', Number(e.target.value))}
+                onChange={(e) => {
+                  const n = Math.round(Number(e.target.value));
+                  update('portCount', Math.min(96, Math.max(1, Number.isFinite(n) ? n : 1)));
+                }}
               />
             </Field>
           </Section>
@@ -208,6 +213,8 @@ export default function NodePanel() {
                 <button
                   style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#93c5fd', padding: 0, lineHeight: 1 }}
                   onClick={() => removeTag(tag)}
+                  aria-label={`Remove tag ${tag}`}
+                  title={`Remove tag ${tag}`}
                 >
                   ×
                 </button>
@@ -223,7 +230,7 @@ export default function NodePanel() {
               onKeyDown={(e) => { if (e.key === 'Enter') addTag(); }}
               style={{ flex: 1 }}
             />
-            <button className="btn-icon" onClick={addTag}>
+            <button className="btn-icon" onClick={addTag} aria-label="Add tag" title="Add tag">
               <Plus size={14} />
             </button>
           </div>
